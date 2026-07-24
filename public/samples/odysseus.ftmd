@@ -1,0 +1,98 @@
+---
+map: network
+country: Ancient Greece (myth)
+period: Trojan War Cycle
+---
+# Trojan War & Odyssey Network
+
+- Leda @leda "Leda" [mortal] [queen-of-sparta]
+  - > f:leda_zeus "Children of Leda & Zeus" [parent]
+
+- Zeus @zeus "Zeus" [divine] [king-of-gods]
+  - > f:leda_zeus [parent]
+  - !> e:calypso_captivity "Calypso holds Odysseus" [orders-release] (near end of Odyssey)
+
+- Helen @helen "Helen of Troy" [divine] [catalyst]
+  - > f:leda_zeus [child]
+  - ~> f:sparta_marriage "Marriage of Menelaus & Helen" [wife]
+  - x> e:trojan_war "Trojan War" [abducted-into] (before war) {Paris's abduction sparks the war}
+
+- Pollux @pollux "Pollux" [divine]
+  - > f:leda_zeus [child]
+
+- Castor @castor "Castor" [mortal]
+  - > f:leda_zeus [child]
+
+- Clytemnestra @clytemnestra "Clytemnestra" [queen-of-mycenae]
+  - > f:leda_zeus [child]
+  - > f:mycenae_house "House of Atreus (Mycenae)" [wife]
+  - x> e:agamemnon_murder "Murder of Agamemnon" [murderer] (after war, on his return) {with Aegisthus}
+
+- Menelaus @menelaus "Menelaus" [king-of-sparta]
+  - ~> f:atreus_brothers "Sons of Atreus" [brother]
+  - > f:sparta_marriage [husband]
+  - !> e:aulis "Gathering at Aulis" [triggers] {Helen's abduction prompts the expedition}
+
+- Agamemnon @agamemnon "Agamemnon" [king-of-mycenae] [commander]
+  - ~> f:atreus_brothers [brother]
+  - > f:mycenae_house [husband] [father]
+  - > e:aulis [commands] [sacrifices-iphigenia] (before sailing) {appeases Artemis for favorable winds}
+  - x> e:iliad_quarrel "Quarrel over Briseis & Chryseis" [quarrels] (10th year of war)
+  - > e:fall_of_troy "Fall of Troy" [takes-cassandra-as-prize] (after fall of Troy)
+  - x> e:agamemnon_murder [victim] (on return to Mycenae)
+  - ?> e:odyssey_underworld "Odysseus visits the Underworld" [warns-as-ghost] {warns of treacherous homecoming}
+
+- Iphigenia @iphigenia "Iphigenia" [princess]
+  - > f:mycenae_house [daughter]
+  - x> e:aulis [sacrificed] (before war)
+
+- Aegisthus @aegisthus "Aegisthus" [lover-of-clytemnestra]
+  - x> e:agamemnon_murder [accomplice]
+
+- Achilles @achilles "Achilles" [greatest-warrior]
+  - > e:aulis [recruited]
+  - x> e:iliad_quarrel [quarrels] (10th year of war)
+  - ~> e:patroklos_death "Death of Patroklos" [avenges-companion]
+  - x> e:hector_death "Death of Hector" [kills-hector] (after Patroklos's death)
+  - !> e:trojan_war [dies-in] (shortly after killing Hector)
+
+- Patroklos @patroklos "Patroklos" [warrior]
+  - x> e:patroklos_death [dies] {prompts Achilles's return to battle}
+
+- Hector @hector "Hector" [trojan-hero]
+  - > f:priam_house "House of Priam" [son]
+  - x> e:patroklos_death [kills-patroklos]
+  - x> e:hector_death [killed]
+
+- Chryseis @chryseis "Chryseis" [war-prize]
+  - x> e:iliad_quarrel [returned] {forced return sparks the Briseis dispute}
+
+- Briseis @briseis "Briseis" [war-prize]
+  - x> e:iliad_quarrel [taken-from-achilles]
+
+- Odysseus @odysseus "Odysseus" [king-of-ithaca] [strategist]
+  - > e:aulis [recruited-at]
+  - x> e:calypso_captivity [held] (7 years, island of Ogygia)
+  - ?> e:odyssey_underworld [meets-ghost-of-agamemnon]
+  - > p:ithaca "Ithaca" [returns-to] {finds suitors overrunning his household}
+
+- Athena @athena "Athena" [goddess-of-wisdom-war]
+  - !> e:trojan_war [supports-greeks] (during the Iliad)
+  - x> e:fall_of_troy [outraged-by] {desecration of her temples, rape of Cassandra}
+  - !> e:calypso_captivity [petitions-zeus] {convinces him to order Calypso's release}
+
+- Calypso @calypso "Calypso" [nymph]
+  - > p:ogygia "Ogygia" [resides]
+  - x> e:calypso_captivity [detains-odysseus] {wants him as husband}
+
+- Cassandra @cassandra "Cassandra" [princess-of-troy] [prophetess]
+  - > f:priam_house [daughter]
+  - !> e:fall_of_troy [predicts-fall] [cursed-unbelieved] [taken-as-war-prize]
+  - x> e:agamemnon_murder [murdered-alongside-agamemnon]
+
+- Priam @priam "Priam" [king-of-troy]
+  - > f:priam_house [father]
+
+- Paris @paris "Paris" [prince-of-troy]
+  - > f:priam_house [son]
+  - x> e:trojan_war [abducts-helen] [causes] (before war)
