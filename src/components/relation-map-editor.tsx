@@ -39,6 +39,10 @@ const RELATION_MAP_SAMPLES: RelationMapSample[] = [
     id: "turkiye-1940",
     label: "Turkiye / Left / 1940",
   },
+  {
+    id: "odysseus",
+    label: "Odysseus / Greek Mythology",
+  }
 ];
 
 function sampleUrl(sampleId: string) {
