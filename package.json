@@ -1,11 +1,23 @@
 {
-  "name": "relationmap",
-  "version": "0.1.0",
+  "name": "@goker/relationmap",
+  "version": "1.0.0",
   "private": true,
+  "bin": {
+    "goker-relationmap-mcp": "./mcp/server.ts"
+  },
+  "exports": {
+    ".": "./src/core/index.ts",
+    "./core": "./src/core/index.ts",
+    "./mcp": "./mcp/server.ts",
+    "./embed": "./src/embed/index.ts"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "mcp": "bun run mcp/server.ts",
+    "test": "bun test tests/mcp.test.ts",
+    "typecheck": "tsc --noEmit",
     "lint": "biome check",
     "format": "biome format --write"
   },

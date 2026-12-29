@@ -1,6 +1,31 @@
+<a href="https://goker.dev">
+  <img align="right" src="https://raw.githubusercontent.com/gokerDEV/relationmap/main/assets/logo-animation.svg" width="44" alt="goker" />
+</a>
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
+[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-111113.svg)](#isolated-architecture--mcp-server)
+
 # relationmap
 
-`relationmap` is a Markdown-like editor and SVG renderer for mapping people, families, institutions, groups, companies, parties, unions, places, events, publications, sectors, and documents.
+`relationmap` is a subject-first Markdown-like notation, SVG renderer, **MCP server**, and embeddable `goker.art` studio for mapping people, families, institutions, groups, events, and story arcs over time.
+
+## Isolated Architecture & MCP Server
+
+| Entrypoint | Purpose | Runtime |
+| :--- | :--- | :--- |
+| `@goker/relationmap/core` (`src/core/index.ts`) | Zero-DOM parser, timeline extractor & SVG renderer | Browser / Bun / Node |
+| `@goker/relationmap/mcp` (`mcp/server.ts`) | JSON-RPC 2.0 MCP server (`stdio` + `handleMcpRequest`) | Bun / Edge / Next.js API |
+| `@goker/relationmap/embed` (`src/embed/index.ts`) | Embeddable React studio & quota host contract for `goker.art` | React 19 / Next.js 16 |
+
+Run as an MCP server (e.g., *"Map the Star Wars story arc through its characters and turning-point events"*):
+
+```bash
+bun run mcp
+```
+
+Tools: `get_relationmap_spec`, `validate_relation_map`, `render_relation_map`, `query_timeline` · Resource: `relationmap://spec`.
+
+---
 
 The notation is subject-first. A top-level row is the person, family, or group you want to follow. Nested rows form that subject's path over time.
 
@@ -230,6 +255,19 @@ Then open `http://localhost:3000`.
 Useful scripts:
 
 ```bash
+bun run test
+bun run typecheck
 bun run lint
 bun run build
 ```
+
+---
+
+If you love free and open source software, [support me on GitHub](https://github.com/sponsors/gokerDEV).
+
+---
+<p>
+  <a href="https://goker.dev">
+    <img src="https://raw.githubusercontent.com/gokerDEV/relationmap/main/assets/logo.svg" height="28" alt="goker" align="right" />
+  </a>
+</p>
