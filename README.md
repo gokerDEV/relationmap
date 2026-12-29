@@ -3,19 +3,23 @@
 </a>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
-[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-111113.svg)](#isolated-architecture--mcp-server)
+[![AI Entry: llms.txt](https://img.shields.io/badge/AI-llms.txt-111113.svg)](./llms.txt)
+[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-111113.svg)](#package-surfaces--mcp-server)
 
 # relationmap
 
-`relationmap` is a subject-first Markdown-like notation, SVG renderer, **MCP server**, and embeddable `goker.art` studio for mapping people, families, institutions, groups, events, and story arcs over time.
+Subject-first Markdown-like notation, deterministic SVG renderer, chronological timeline engine, **MCP server**, and reusable **React / shadcn / Tailwind** studio components for mapping people, events, institutions, and story arcs over time.
 
-## Isolated Architecture & MCP Server
+> **Looking for the live hosted studio?** Use it directly at **[goker.art/relationmap](https://goker.art/relationmap)**.
+> This repository intentionally ships **no standalone web app runner** — it is a clean, isolated notation spec, library, MCP server, and embeddable component package.
+
+## Package Surfaces & MCP Server
 
 | Entrypoint | Purpose | Runtime |
 | :--- | :--- | :--- |
-| `@goker/relationmap/core` (`src/core/index.ts`) | Zero-DOM parser, timeline extractor & SVG renderer | Browser / Bun / Node |
+| `@goker/relationmap/core` (`src/core/index.ts`) | Zero-DOM parser, `queryRelationMapTimeline` & SVG renderer | Browser / Bun / Node |
 | `@goker/relationmap/mcp` (`mcp/server.ts`) | JSON-RPC 2.0 MCP server (`stdio` + `handleMcpRequest`) | Bun / Edge / Next.js API |
-| `@goker/relationmap/embed` (`src/embed/index.ts`) | Embeddable React studio & quota host contract for `goker.art` | React 19 / Next.js 16 |
+| `@goker/relationmap/embed` (`src/embed/index.ts`) | Reusable React 19 + shadcn/Tailwind `<RelationMapEditor />` + host quota contract | React 19 / Tailwind 4 |
 
 Run as an MCP server (e.g., *"Map the Star Wars story arc through its characters and turning-point events"*):
 
@@ -23,7 +27,8 @@ Run as an MCP server (e.g., *"Map the Star Wars story arc through its characters
 bun run mcp
 ```
 
-Tools: `get_relationmap_spec`, `validate_relation_map`, `render_relation_map`, `query_timeline` · Resource: `relationmap://spec`.
+- **Resource:** `relationmap://spec` · **AI Entry:** [`llms.txt`](./llms.txt)
+- **Tools:** `get_relationmap_spec`, `validate_relation_map`, `render_relation_map`, `query_timeline`
 
 ---
 
@@ -232,7 +237,7 @@ Sibling rows are parallel relations without a stated sequence:
 
 ## Built-in samples
 
-The app includes compact relationmap samples under `public/samples`:
+Reference relationmap samples live under [`samples/`](./samples):
 
 ```text
 academic-political-network.ftmd  school -> publication -> party / union paths
@@ -243,22 +248,11 @@ turkiye-1940.ftmd                detailed mediated Turkish left network sample
 
 Sample data should avoid person targets. Use event, institution, group, family, place, or document nodes to explain relationships.
 
-## Development
+## Verification
 
 ```bash
 bun install
-bun dev
-```
-
-Then open `http://localhost:3000`.
-
-Useful scripts:
-
-```bash
-bun run test
-bun run typecheck
-bun run lint
-bun run build
+bun run verify   # Typecheck + MCP & timeline tests
 ```
 
 ---

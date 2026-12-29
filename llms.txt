@@ -1,0 +1,29 @@
+# relationmap — AI & Developer Entry Point (llms.txt)
+
+@goker/relationmap is a reusable TypeScript library, MCP server, and React/shadcn/Tailwind component package for subject-first relationship and timeline story-arc mapping -> deterministic SVG.
+
+This repository does NOT ship a standalone demo app. Live hosted studio: https://goker.art/relationmap
+
+## Package Surfaces
+- `@goker/relationmap/core` (`src/core/index.ts`): Zero-DOM parser, chronological timeline extractor (`queryRelationMapTimeline`), and SVG renderer.
+- `@goker/relationmap/mcp` (`mcp/server.ts`): JSON-RPC 2.0 MCP server (stdio + reusable `handleMcpRequest`).
+- `@goker/relationmap/embed` (`src/embed/index.ts`): Embeddable React/shadcn/Tailwind `<RelationMapEditor />` + host quota contract.
+
+## Documentation & Samples
+- Notation reference: `README.md`
+- Sample maps: `samples/*.ftmd`
+
+## Core Notation Rules
+1. Top-level rows are subjects (`@person #hex [tag]`).
+2. Nested rows follow that subject chronologically over time.
+3. Repeated node IDs merge automatically into shared nodes.
+4. NEVER point a relation to `@person` — always mediate through a shared event (`e:`), institution (`i:`), group (`g:`), family (`f:`), place (`p:`), media (`m:`), sector (`s:`), or document (`d:`).
+
+Operators: `>` confirmed · `~>` weak/social · `?>` claimed · `x>` ended/split · `!>` critical turning point.
+
+## MCP Tools
+- Resource `relationmap://spec`
+- `get_relationmap_spec()`
+- `validate_relation_map({ source, indentSize? })`
+- `render_relation_map({ source, title?, showLegend? })`
+- `query_timeline({ source, entity? })`
