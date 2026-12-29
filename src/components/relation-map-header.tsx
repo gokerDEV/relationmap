@@ -1,6 +1,8 @@
 "use client";
 
-import { buttonVariants } from "./ui/button";
+import { RotateCcw } from "lucide-react";
+import { RelationMapHowToSheet } from "./relation-map-how-to-sheet";
+import { Button, buttonVariants } from "./ui/button";
 import {
   Select,
   SelectContent,
@@ -8,13 +10,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { RelationMapHowToSheet } from "./relation-map-how-to-sheet";
 
 interface RelationMapHeaderProps {
   activeSample: string;
   samples: Array<{ id: string; label: string }>;
   onSelectSample: (sampleId: string) => void;
   onReset: () => void;
+  showBrand?: boolean;
+  showGitHubLink?: boolean;
 }
 
 export function RelationMapHeader({
@@ -22,14 +25,31 @@ export function RelationMapHeader({
   samples,
   onSelectSample,
   onReset,
+  showBrand = true,
+  showGitHubLink = true,
 }: RelationMapHeaderProps) {
+  const activeLabel =
+    activeSample === "custom"
+      ? "Custom"
+      : (samples.find((sample) => sample.id === activeSample)?.label ??
+        activeSample);
+
   return (
-    <header className="flex h-14 items-center justify-between border-b border-border bg-background px-4">
-      <div className="flex items-center gap-4">
-        <span className="font-semibold text-foreground">relationmap</span>
-        <Select value={activeSample} onValueChange={(val) => onSelectSample(val ?? "")}>
-          <SelectTrigger className="w-[220px] h-8 text-xs">
-            <SelectValue placeholder="Load a sample..." />
+    <header className="flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/95 px-4 py-2">
+      <div className="flex flex-wrap items-center gap-2.5">
+        {showBrand && (
+          <span className="mr-1.5 font-semibold text-foreground">
+            relationmap
+          </span>
+        )}
+        <Select
+          value={activeSample}
+          onValueChange={(val) => onSelectSample(val ?? "")}
+        >
+          <SelectTrigger className="h-8 w-[220px] text-xs" aria-label="Load a sample">
+            <SelectValue placeholder="Load a sample...">
+              {activeLabel}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="custom">Custom</SelectItem>
@@ -40,24 +60,23 @@ export function RelationMapHeader({
             ))}
           </SelectContent>
         </Select>
-        <button
-          type="button"
-          onClick={onReset}
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
-        >
+        <Button type="button" variant="outline" size="sm" onClick={onReset}>
+          <RotateCcw className="mr-1.5 size-3.5" />
           Reset sample
-        </button>
+        </Button>
       </div>
       <div className="flex items-center gap-2">
         <RelationMapHowToSheet />
-        <a
-          href="https://github.com/gokerDEV/relationmap"
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
-        >
-          GitHub
-        </a>
+        {showGitHubLink && (
+          <a
+            href="https://github.com/gokerDEV/relationmap"
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            GitHub
+          </a>
+        )}
       </div>
     </header>
   );

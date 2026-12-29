@@ -8,6 +8,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "./ui/resizable";
+import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
 import { DEFAULT_RELATION_MAP_EXAMPLE } from "../lib/relationmap-defaults";
 import { RelationMapHeader } from "./relation-map-header";
 import { RelationMapPreview } from "./relation-map-preview";
@@ -53,11 +54,18 @@ function sampleUrl(sampleId: string, assetBasePath = BASE_PATH) {
 export interface RelationMapEditorProps {
   /** Base URL prefix for `/samples/*.ftmd` assets. */
   assetBasePath?: string;
+  /** Show standalone brand wordmark in toolbar (disable when hosted inside a studio shell). */
+  showBrand?: boolean;
+  /** Show GitHub link in toolbar (disable when host shell already renders it). */
+  showGitHubLink?: boolean;
 }
 
 export function RelationMapEditor({
   assetBasePath = BASE_PATH,
+  showBrand = true,
+  showGitHubLink = true,
 }: RelationMapEditorProps = {}) {
+  const isDark = useIsDarkTheme();
   const [source, setSource] = useState(DEFAULT_RELATION_MAP_EXAMPLE);
   const [activeSample, setActiveSample] = useState("custom");
   const [isMounted, setIsMounted] = useState(false);
@@ -141,6 +149,8 @@ export function RelationMapEditor({
         samples={RELATION_MAP_SAMPLES}
         onSelectSample={loadSample}
         onReset={handleReset}
+        showBrand={showBrand}
+        showGitHubLink={showGitHubLink}
       />
 
       <div className="flex-1 overflow-hidden w-full">
@@ -154,9 +164,10 @@ export function RelationMapEditor({
               <CodeMirror
                 value={source}
                 height="100%"
+                theme={isDark ? "dark" : "light"}
                 extensions={[markdown()]}
                 onChange={handleSourceChange}
-                className="absolute inset-0"
+                className="absolute inset-0 text-sm"
               />
             </div>
           </ResizablePanel>
@@ -168,7 +179,7 @@ export function RelationMapEditor({
             minSize={35}
             className="flex flex-col bg-background relative"
           >
-            <RelationMapPreview source={source} />
+            <RelationMapPreview source={source} activeSample={activeSample} />
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
