@@ -1,13 +1,13 @@
 "use client";
 
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "./ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "./ui/select";
 import { RelationMapHowToSheet } from "./relation-map-how-to-sheet";
 
 interface RelationMapHeaderProps {

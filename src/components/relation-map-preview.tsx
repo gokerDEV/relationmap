@@ -7,8 +7,8 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu";
-import { parseAndRenderRelationMapSvg } from "@/lib/relationmap";
+} from "./ui/context-menu";
+import { parseAndRenderRelationMapSvg } from "../lib/relationmap";
 
 interface RelationMapPreviewProps {
   source: string;

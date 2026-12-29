@@ -7,8 +7,8 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/components/ui/resizable";
-import { DEFAULT_RELATION_MAP_EXAMPLE } from "@/lib/relationmap-defaults";
+} from "./ui/resizable";
+import { DEFAULT_RELATION_MAP_EXAMPLE } from "../lib/relationmap-defaults";
 import { RelationMapHeader } from "./relation-map-header";
 import { RelationMapPreview } from "./relation-map-preview";
 
@@ -45,11 +45,19 @@ const RELATION_MAP_SAMPLES: RelationMapSample[] = [
   }
 ];
 
-function sampleUrl(sampleId: string) {
-  return `${BASE_PATH}/samples/${sampleId}.ftmd`;
+function sampleUrl(sampleId: string, assetBasePath = BASE_PATH) {
+  const base = assetBasePath.replace(/\/+$/, "");
+  return `${base}/samples/${sampleId}.ftmd`;
 }
 
-export function RelationMapEditor() {
+export interface RelationMapEditorProps {
+  /** Base URL prefix for `/samples/*.ftmd` assets. */
+  assetBasePath?: string;
+}
+
+export function RelationMapEditor({
+  assetBasePath = BASE_PATH,
+}: RelationMapEditorProps = {}) {
   const [source, setSource] = useState(DEFAULT_RELATION_MAP_EXAMPLE);
   const [activeSample, setActiveSample] = useState("custom");
   const [isMounted, setIsMounted] = useState(false);
@@ -67,7 +75,7 @@ export function RelationMapEditor() {
     setSource(storedSource);
 
     if (storedSample !== "custom") {
-      fetch(sampleUrl(storedSample))
+      fetch(sampleUrl(storedSample, assetBasePath))
         .then((res) => (res.ok ? res.text() : Promise.reject(res.statusText)))
         .then((text) => {
           setSource(text);
@@ -75,7 +83,7 @@ export function RelationMapEditor() {
         })
         .catch(console.error);
     }
-  }, []);
+  }, [assetBasePath]);
 
   const handleSourceChange = (val: string) => {
     setSource(val);
@@ -98,7 +106,7 @@ export function RelationMapEditor() {
     }
 
     try {
-      const res = await fetch(sampleUrl(sampleId));
+      const res = await fetch(sampleUrl(sampleId, assetBasePath));
       if (!res.ok) throw new Error(`Failed to load sample ${sampleId}`);
       const text = await res.text();
       setSource(text);
